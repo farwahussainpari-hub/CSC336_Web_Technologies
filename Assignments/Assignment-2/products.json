@@ -1,0 +1,66 @@
+[
+  {
+    "id": "headphones",
+    "name": "Headphones",
+    "description": "Comfortable headphones for daily use.",
+    "price": 2500,
+    "image": "headphones_img.jpg",
+    "imageAlt": "Red headphones"
+  },
+  {
+    "id": "smartwatch",
+    "name": "Smart Watch",
+    "description": "A simple watch for everyday use.",
+    "price": 4000,
+    "image": "smartwatch_img.jpg",
+    "imageAlt": "Smart watch"
+  },
+  {
+    "id": "sports-shoes",
+    "name": "Sports Shoes",
+    "description": "Lightweight shoes for daily comfort.",
+    "price": 3200,
+    "image": "sport shoes_img.jpg",
+    "imageAlt": "Sports shoes"
+  },
+  {
+    "id": "travel-bag",
+    "name": "Travel Bag",
+    "description": "A useful bag for university and travel.",
+    "price": 1800,
+    "image": "travelbag_img.jpg",
+    "imageAlt": "Travel bag"
+  },
+  {
+    "id": "backpack",
+    "name": "Backpack",
+    "description": "Roomy enough for books and essentials.",
+    "price": 2100,
+    "image": "backpack_img.jpg",
+    "imageAlt": "Backpack"
+  },
+  {
+    "id": "water-bottle",
+    "name": "Water Bottle",
+    "description": "A reusable bottle for your daily routine.",
+    "price": 750,
+    "image": "waterbottle_img.jpg",
+    "imageAlt": "Water bottle"
+  },
+  {
+    "id": "notebook-set",
+    "name": "Notebook Set",
+    "description": "Simple notebooks for classes and notes.",
+    "price": 500,
+    "image": "notebook_img.jpg",
+    "imageAlt": "Notebook"
+  },
+  {
+    "id": "desk-lamp",
+    "name": "Desk Lamp",
+    "description": "A handy light for studying at night.",
+    "price": 1400,
+    "image": "desklamp_img.jpg",
+    "imageAlt": "Desk lamp"
+  }
+]

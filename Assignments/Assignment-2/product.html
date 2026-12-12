@@ -27,7 +27,9 @@
                     <li class="nav-item"><a class="nav-link" href="index.html#footer">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="index.html#footer">Contact</a></li>
                 </ul>
-                <a class="cart-link" href="#" aria-label="Shopping cart">🛒 <span class="cart-label">Cart</span></a>
+                <a class="cart-link" href="cart.html" aria-label="Shopping cart">
+                    🛒 <span class="cart-label">Cart</span> <span class="cart-count" aria-live="polite">0</span>
+                </a>
             </div>
         </div>
     </nav>
@@ -36,32 +38,21 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Headphones</li>
+                <li class="breadcrumb-item active" aria-current="page" id="product-breadcrumb">Product</li>
             </ol>
         </nav>
 
         <section class="row g-4 g-lg-5 align-items-center product-detail">
             <div class="col-12 col-md-6">
-                <img src="headphones_img.jpg"
-                     alt="Red headphones" class="detail-image">
+                <img src="" alt="" class="detail-image" id="detail-image">
             </div>
 
             <div class="col-12 col-md-6">
                 <p class="small-label">SHOP EASY COLLECTION</p>
-                <h1 class="detail-title">Headphones</h1>
-                <p class="detail-price">Rs. 2,500</p>
+                <h1 class="detail-title" id="detail-title">Loading product...</h1>
+                <p class="detail-price" id="detail-price"></p>
 
-                <p class="detail-description">
-                    These comfortable headphones are suitable for listening to music,
-                    online classes, and everyday use. Their simple design makes them
-                    an easy choice for studying or relaxing.
-                </p>
-
-                <ul class="product-features">
-                    <li>Comfortable over-ear design</li>
-                    <li>Suitable for daily listening</li>
-                    <li>Simple and lightweight style</li>
-                </ul>
+                <p class="detail-description" id="detail-description"></p>
 
                 <div class="quantity-area">
                     <label for="quantity" class="form-label">Quantity</label>
@@ -69,10 +60,10 @@
                            class="form-control quantity-input" min="1" value="1">
                 </div>
 
-                <button type="button" class="btn shop-button detail-cart-button">
+                <button type="button" class="btn shop-button detail-cart-button" id="detail-add" disabled>
                     Add to Cart
                 </button>
-                <p class="small text-muted mt-3">This is a static demo. The cart and quantity are not connected to a backend.</p>
+                <p class="small text-muted mt-3" id="detail-status" role="status"></p>
                 <a href="index.html" class="back-link">← Back to all products</a>
             </div>
         </section>
@@ -87,5 +78,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
