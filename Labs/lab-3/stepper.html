@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 3 | Quantity Stepper</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Drill 1: Quantity Stepper</h1>
+        <p class="hint">Quantity can never go below 1.</p>
+        <div class="stepper">
+            <button type="button" id="decrease" aria-label="Decrease quantity">−</button>
+            <span id="quantity" role="status" aria-live="polite">1</span>
+            <button type="button" id="increase" aria-label="Increase quantity">+</button>
+        </div>
+    </main>
+    <script src="stepper.js"></script>
+</body>
+</html>

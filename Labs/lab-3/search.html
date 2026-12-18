@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 3 | Live Search</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Drill 2: Live Product Search</h1>
+        <label for="search" class="hint">Type to filter the products:</label>
+        <input type="text" id="search" placeholder="e.g. bag" autocomplete="off">
+        <p class="hint" id="count" role="status" aria-live="polite"></p>
+        <ul id="product-list"></ul>
+    </main>
+    <script src="search.js"></script>
+</body>
+</html>
