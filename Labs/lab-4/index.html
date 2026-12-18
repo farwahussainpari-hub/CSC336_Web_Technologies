@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 4 | Products from the API</title>
+    <link rel="icon" href="data:,">
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; color: #292929; margin: 0; padding: 32px 16px; }
+        main { max-width: 640px; margin: 0 auto; }
+        h1 { color: #1f4e79; }
+        ul { list-style: none; padding: 0; }
+        li { background: #fff; padding: 14px 16px; margin-bottom: 10px; border-radius: 8px;
+             box-shadow: 0 2px 6px rgba(0,0,0,.1); display: flex; justify-content: space-between; gap: 16px; }
+        .name { font-weight: bold; }
+        .desc { color: #555; font-size: 14px; margin: 4px 0 0; }
+        .price { color: #1f4e79; font-weight: bold; white-space: nowrap; }
+        #status { color: #666; }
+        #status.error { color: #b02a37; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Products</h1>
+        <p id="status" role="status">Loading products...</p>
+        <ul id="product-list"></ul>
+    </main>
+
+    <script>
+        const API_URL = "http://localhost:8000/api/products";
+        const status = document.getElementById("status");
+        const list = document.getElementById("product-list");
+
+        function renderProducts(products) {
+            products.map((product) => {
+                const li = document.createElement("li");
+
+                const info = document.createElement("div");
+                const name = document.createElement("div");
+                name.className = "name";
+                name.textContent = product.name;
+                const desc = document.createElement("p");
+                desc.className = "desc";
+                desc.textContent = product.description;
+                info.append(name, desc);
+
+                const price = document.createElement("span");
+                price.className = "price";
+                price.textContent = `Rs. ${product.price.toLocaleString("en-IN")}`;
+
+                li.append(info, price);
+                return li;
+            }).forEach((li) => list.append(li));
+        }
+
+        fetch(API_URL)
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Server responded with status ${response.status}`);
+                }
+                return response.json();
+            })
+            .then((products) => {
+                renderProducts(products);
+                status.textContent = `${products.length} products loaded from the API.`;
+            })
+            .catch((error) => {
+                console.error("Could not load products:", error);
+                status.textContent = "Could not load products. Is the server running?";
+                status.classList.add("error");
+            });
+    </script>
+</body>
+</html>
