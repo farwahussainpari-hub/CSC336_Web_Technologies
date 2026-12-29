@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+    <main class="container product-detail-section">
+        <div class="section-heading">
+            <h2>Your Cart</h2>
+        </div>
+
+        <% if (items.length === 0) { %>
+            <div class="product-detail text-center">
+                <p>Your cart is empty</p>
+                <a href="/" class="btn shop-button">Back to the shop</a>
+            </div>
+        <% } else { %>
+            <div class="product-detail table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Line total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% items.forEach(item => { %>
+                            <tr>
+                                <td><img src="<%= item.product.image %>" alt="<%= item.product.name %>" class="cart-image"></td>
+                                <td><a href="/products/<%= item.product._id %>" class="back-link mt-0"><%= item.product.name %></a></td>
+                                <td>Rs. <%= formatPrice(item.product.price) %></td>
+                                <td>
+                                    <form action="/cart/update/<%= item.product._id %>" method="POST" class="d-flex gap-2">
+                                        <input type="number" name="qty" value="<%= item.qty %>" class="form-control cart-qty" aria-label="Quantity">
+                                        <button type="submit" class="btn shop-button">Update</button>
+                                    </form>
+                                </td>
+                                <td>Rs. <%= formatPrice(item.lineTotal) %></td>
+                                <td>
+                                    <form action="/cart/remove/<%= item.product._id %>" method="POST">
+                                        <button type="submit" class="btn shop-button-outline">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+                <form action="/cart/clear" method="POST" class="text-end">
+                    <button type="submit" class="btn shop-button-outline">Clear cart</button>
+                </form>
+            </div>
+
+            <div class="product-detail cart-summary mt-4">
+                <p>Subtotal: <strong>Rs. <%= formatPrice(subtotal) %></strong></p>
+                <p>Shipping: <strong><%= shipping === 0 ? 'Free' : 'Rs. ' + formatPrice(shipping) %></strong></p>
+                <p class="detail-price">Grand total: Rs. <%= formatPrice(total) %></p>
+                <% if (amountToFree > 0) { %>
+                    <p class="text-muted mb-0">Add Rs. <%= formatPrice(amountToFree) %> more for free shipping</p>
+                <% } %>
+            </div>
+            <a href="/" class="back-link">← Continue shopping</a>
+        <% } %>
+    </main>
+
+<%- include('partials/footer') %>
